@@ -1,9 +1,9 @@
 # Problem 4 - AI Voice Agent Safety & Invariant Verification
 
-Candidate Name: [Full Name]  
-Institution & Roll Identifier: [College | Roll Number]  
-GitHub Repository Link: https://github.com/varshith-yakkala/VoxSentinel  
-Target Commit Hash: 56a543024a2379b17413f81b49847093973e988c
+Candidate Name: Yakkala Sri Varshith<br>
+Institution & Roll Identifier: VIT-AP University | 23BCE7494<br>
+GitHub Repository Link: https://github.com/varshith-yakkala/VoxSentinel<br>
+Target Commit Hash: 486e56d9c9d35e62990653662a74dcd0f8c8ccf1
 
 ## 1. Problem Definition
 VoxSentinel audits timestamped voice-agent transcripts for policy and safety breaches, recording versioned outcomes, evidence, and human review. Audio transcription is upstream and is not implemented here.
