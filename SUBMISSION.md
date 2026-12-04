@@ -2,7 +2,7 @@
 
 Candidate Name: [Full Name]  
 Institution & Roll Identifier: [College | Roll Number]  
-GitHub Repository Link: [URL]  
+GitHub Repository Link: https://github.com/varshith-yakkala/VoxSentinel  
 Target Commit Hash: 56a543024a2379b17413f81b49847093973e988c
 
 ## 1. Problem Definition
