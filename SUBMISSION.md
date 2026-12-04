@@ -3,7 +3,7 @@
 Candidate Name: [Full Name]  
 Institution & Roll Identifier: [College | Roll Number]  
 GitHub Repository Link: [URL]  
-Target Commit Hash: [Final 7-to-40 character SHA]
+Target Commit Hash: 56a543024a2379b17413f81b49847093973e988c
 
 ## 1. Problem Definition
 VoxSentinel audits timestamped voice-agent transcripts for policy and safety breaches, recording versioned outcomes, evidence, and human review. Audio transcription is upstream and is not implemented here.
