@@ -1,0 +1,11 @@
+.git
+.gitignore
+.venv
+__pycache__
+**/__pycache__
+*.py[cod]
+data
+tests
+benchmarks
+VIT X Yubi Assignment  (1).md
+VIT X Yubi Assignment  (1).pdf

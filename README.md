@@ -10,7 +10,7 @@ Requires Python 3.13.4 as pinned in `pyproject.toml`. Runtime dependencies are s
 python run.py --demo
 ```
 
-Open <http://127.0.0.1:8000>. The demo seeds six calls covering pass, review, critical, and uncertain outcomes. A test of this exact launcher reached the API with all six audited calls in 0.590 seconds on the environment documented in `SUBMISSION.md`; the assignment limit is 180 seconds.
+Open <http://127.0.0.1:8000>. The demo seeds six calls covering pass, review, critical, and uncertain outcomes. Four local test runs of this launcher reached the API with all six audited calls in 0.590–2.013 seconds; the assignment limit is 180 seconds.
 
 The default database is `data/vox-sentinel.sqlite3`. Use `--db PATH` or `VOXSENTINEL_DB` to select another location. To use another port, run `python run.py --demo --port 8010`.
 
@@ -20,7 +20,7 @@ The default database is `data/vox-sentinel.sqlite3`. Use `--db PATH` or `VOXSENT
 docker build -t vox-sentinel . && docker run --rm -p 8000:8000 vox-sentinel
 ```
 
-The Dockerfile pins Python 3.13.4 and Debian Bookworm and installs no third-party packages. Verified on Docker Desktop 4.101.0 / Engine 29.10.1: image build completed in 30.6 seconds, and the running container returned HTTP 200 from `/api/health` with `{"status": "ok", "version": "0.1.0"}`.
+The Dockerfile pins Python 3.13.4 slim Bookworm to manifest digest `sha256:9ed09f78253eb4f029f3d99e07c064f138a6f1394932c3807b3d0738a674d33b`; no third-party packages are installed. Verified on Docker Desktop 4.101.0 / Engine 29.10.1: an initial image build completed in 30.6 seconds; a fresh digest-pinned build and container run served the dashboard (HTTP 200), returned `ok` from `/api/health`, and seeded all six demo calls.
 
 ## API
 

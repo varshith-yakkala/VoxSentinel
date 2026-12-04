@@ -30,7 +30,7 @@ The standard-library ThreadingHTTPServer calls a modular matcher and SQLite stor
 Other tests cover disclosures, claims, negation, escalation, credentials, malformed policies, and HTTP/CLI flows. Twenty-three tests passed.
 
 ## 6. Empirical Benchmarks and Performance Metrics
-Environment: Python 3.13.4, Windows 11 build 10.0.26300, 12 logical processors, processor ID `Intel64 Family 6 Model 154 Stepping 4, GenuineIntel`; RAM and SKU unavailable. `python run.py --demo` seeded six calls and returned their statuses in 0.590 seconds, below 180 seconds. Docker Desktop 4.101.0 / Engine 29.10.1 built the image in 30.6 seconds; the running Linux container returned HTTP 200 from `/api/health` with status `ok` and version `0.1.0`.
+Environment: Python 3.13.4, Windows 11 build 10.0.26300, 12 logical processors, processor ID `Intel64 Family 6 Model 154 Stepping 4, GenuineIntel`; RAM and SKU unavailable. `python run.py --demo` seeded six calls and returned their statuses in 0.590–2.013 seconds across four local runs, below 180 seconds. Docker Desktop 4.101.0 / Engine 29.10.1 built the image in 30.6 seconds. The Python 3.13.4 slim Bookworm base is pinned by manifest digest; a fresh digest-pinned build and run served `/` and `/api/health` with HTTP 200 and seeded six demo calls.
 
 The varied synthetic holdout produced 20/20 expected outcomes (five cases per policy, including positive, negative, and uncertain cases). It is not independently sourced or production-labeled and does not establish production precision or recall.
 
