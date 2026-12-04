@@ -1,0 +1,2 @@
+# Runtime: Python 3.13.4, pinned in pyproject.toml.
+# Third-party dependencies: none. VoxSentinel uses only the standard library.

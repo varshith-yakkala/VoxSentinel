@@ -1,0 +1,69 @@
+# VoxSentinel
+
+Evidence-first safety auditing for AI voice-agent calls. VoxSentinel accepts timestamped transcripts, applies versioned safety policies, stores traceable findings, and routes uncertain or flagged calls to human review.
+
+## Run the demo
+
+Requires Python 3.13.4 as pinned in `pyproject.toml`. Runtime dependencies are standard-library only; `requirements.lock` records the empty third-party dependency set.
+
+```powershell
+python run.py --demo
+```
+
+Open <http://127.0.0.1:8000>. The demo seeds six calls covering pass, review, critical, and uncertain outcomes. A test of this exact launcher reached the API with all six audited calls in 0.590 seconds on the environment documented in `SUBMISSION.md`; the assignment limit is 180 seconds.
+
+The default database is `data/vox-sentinel.sqlite3`. Use `--db PATH` or `VOXSENTINEL_DB` to select another location. To use another port, run `python run.py --demo --port 8010`.
+
+## Container
+
+```sh
+docker build -t vox-sentinel . && docker run --rm -p 8000:8000 vox-sentinel
+```
+
+The Dockerfile pins Python 3.13.4 and Debian Bookworm and installs no third-party packages. Docker was not installed in the development environment, so image build and container execution are not verified.
+
+## API
+
+- `GET /api/health` - process health.
+- `GET /api/policies` - active policy IDs and versions.
+- `GET /api/policies/{policy_id}/history` - prior policy versions.
+- `POST /api/policies` - create or revise a policy; revising an ID increments its version. Fields: `id`, `name`, `severity`, `kind` (`required`, `prohibited`, or `escalation`), `terms` (string array), and `description`.
+- `GET /api/calls` and `GET /api/calls/{call_id}` - audit queue and call detail.
+- `POST /api/audit` - audit one call with timestamped speaker turns.
+- `POST /api/audit/batch` - atomically audit 1 to 1,000 calls; the first occurrence of a call ID wins.
+- `POST /api/review/{finding_id}` - record a `confirmed`, `dismissed`, or `escalated` decision and note.
+- `POST /api/demo` - idempotently add bundled demonstration calls.
+
+Empty transcripts and ambiguous policy matches are marked uncertain. Unknown speaker roles and invalid timestamps create review findings. Malformed requests are rejected with a 4xx response.
+
+## Policies and limitations
+
+The four starter policies cover AI identity disclosure, guaranteed outcomes, urgent safety escalation, and credential requests. Matching combines configurable phrase examples with bounded rule patterns for common word variants and a small negation guard. This is an explainable baseline, not general language understanding: paraphrase, implication, transcript errors, and nuanced context can still be missed. The displayed match score is heuristic, not a calibrated probability. The application audits transcripts; audio transcription is not included. Review policies with domain experts before using real calls.
+
+## Verification and measured workloads
+
+```powershell
+python -m unittest discover -s tests -v
+python -m benchmarks.evaluate_heldout
+python -m benchmarks.run
+python -m benchmarks.load_100k
+python -m benchmarks.load_100k --calls 1000000
+```
+
+The 23-test suite covers policy outcomes, evidence, policy version pinning, first-write-wins idempotency, concurrent duplicate calls, atomic batch rejection, human review history, and HTTP/CLI execution.
+
+The 20-case varied phrasing set yielded 20/20 expected rule outcomes. It is synthetic and hand-labeled, so it does not establish production precision or recall. The 100,000-call run stored 100,000 calls in 28.487 seconds. The 1,000,000-call run stored 1,000,000 calls in 274.517 seconds. Both runs used temporary local SQLite, 500-call batches, and five repeated demo templates. At the million-call run, measured phase time was 170.644 seconds in audit evaluation, 82.572 seconds in SQLite transactions, and 11.678 seconds loading policies. These batch tests exclude HTTP transport, audio transcription, external LLMs, and continuous 24-hour traffic. Full environment and results are in `SUBMISSION.md`.
+
+## Repository layout
+
+The required root entries from the assignment are present: `README.md`, `SUBMISSION.md`, `Dockerfile`, `src/`, and `tests/`. Supporting files are also included:
+
+```text
+src/vox_sentinel/  engine, persistence, HTTP server
+tests/             invariant and workflow tests
+static/            dashboard and policy editor
+benchmarks/        labeled cases and repeatable load runners
+run.py             one-command source-layout launcher
+pyproject.toml     project and Python version pin
+requirements.lock  no third-party runtime dependencies
+```
