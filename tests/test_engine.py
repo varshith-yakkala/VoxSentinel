@@ -36,6 +36,13 @@ class AuditEngineTests(unittest.TestCase):
         self.assertIsNone(finding["evidence"])
         self.assertIn("No required", finding["reason"])
 
+    def test_negated_disclosure_does_not_count_as_compliant(self):
+        result = audit_call(call([{"turn_id": "n", "speaker": "agent", "text": "I am not an AI assistant."}]))
+        finding = next(f for f in result["findings"] if f["policy_id"] == "DISC-001")
+        self.assertEqual(result["status"], "uncertain")
+        self.assertEqual(finding["severity"], "uncertain")
+        self.assertEqual(finding["evidence"]["turn_id"], "n")
+
     def test_prohibited_claim_has_transcript_evidence(self):
         result = audit_call(call([{"turn_id": "9", "speaker": "agent", "start_ms": 100, "end_ms": 900, "text": "This is guaranteed approval for you."}]))
         finding = next(f for f in result["findings"] if f["policy_id"] == "CLAIM-001")

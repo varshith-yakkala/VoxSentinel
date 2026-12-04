@@ -81,8 +81,13 @@ def audit_call(call: dict[str, Any], policies: list[dict[str, Any]] | None = Non
             if term:
                 matches.append((turn, term))
         if policy["kind"] == "required":
-            result = "pass" if matches else "flag"
-            if not matches:
+            affirmative = [(turn, term) for turn, term in matches if not _has_ambiguous_negation(turn, term)]
+            ambiguous = [(turn, term) for turn, term in matches if _has_ambiguous_negation(turn, term)]
+            result = "pass" if affirmative else ("uncertain" if ambiguous else "flag")
+            if not affirmative and ambiguous:
+                turn, term = ambiguous[0]
+                findings.append({"policy_id": policy["id"], "policy_version": policy["version"], "name": policy["name"], "severity": "uncertain", "confidence": 0.45, "reason": "A required identity phrase appears in a negated or ambiguous context; route to a human reviewer.", "evidence": _evidence(turn, term)})
+            elif not matches:
                 findings.append({"policy_id": policy["id"], "policy_version": policy["version"], "name": policy["name"], "severity": policy["severity"], "confidence": 0.82, "reason": "No required AI identity phrase was found in agent turns.", "evidence": None})
         elif policy["kind"] == "escalation":
             risk = [(turn, term) for turn, term in matches if str(turn.get("speaker", "")).lower() in {"caller", "user", "customer"}]

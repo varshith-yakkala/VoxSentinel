@@ -10,7 +10,7 @@ Requires Python 3.13.4 as pinned in `pyproject.toml`. Runtime dependencies are s
 python run.py --demo
 ```
 
-Open <http://127.0.0.1:8000>. The demo seeds six calls covering pass, review, critical, and uncertain outcomes. Four local test runs of this launcher reached the API with all six audited calls in 0.590–2.013 seconds; the assignment limit is 180 seconds.
+Open <http://127.0.0.1:8000>. The demo seeds six calls covering pass, review, critical, and uncertain outcomes. Six local test runs of this launcher reached the API with all six audited calls in 0.582–2.013 seconds; the assignment limit is 180 seconds.
 
 The default database is `data/vox-sentinel.sqlite3`. Use `--db PATH` or `VOXSENTINEL_DB` to select another location. To use another port, run `python run.py --demo --port 8010`.
 
@@ -50,9 +50,9 @@ python -m benchmarks.load_100k
 python -m benchmarks.load_100k --calls 1000000
 ```
 
-The 23-test suite covers policy outcomes, evidence, policy version pinning, first-write-wins idempotency, concurrent duplicate calls, atomic batch rejection, human review history, and HTTP/CLI execution.
+The 24-test suite covers policy outcomes, evidence, policy version pinning, first-write-wins idempotency, concurrent duplicate calls, atomic batch rejection, human review history, and HTTP/CLI execution.
 
-The 20-case varied phrasing set yielded 20/20 expected rule outcomes. It is synthetic and hand-labeled, so it does not establish production precision or recall. The 100,000-call run stored 100,000 calls in 28.487 seconds. The 1,000,000-call run stored 1,000,000 calls in 274.517 seconds. Both runs used temporary local SQLite, 500-call batches, and five repeated demo templates. At the million-call run, measured phase time was 170.644 seconds in audit evaluation, 82.572 seconds in SQLite transactions, and 11.678 seconds loading policies. These batch tests exclude HTTP transport, audio transcription, external LLMs, and continuous 24-hour traffic. Full environment and results are in `SUBMISSION.md`.
+The 30-case varied and adversarial phrasing set yielded 30/30 expected rule outcomes. It is synthetic and hand-labeled, so it does not establish production precision or recall. Three 100,000-call runs each stored 100,000 calls in 14.293–16.505 seconds (6,059–6,997 calls/s). The 1,000,000-call run stored 1,000,000 calls and 800,000 findings in 127.937 seconds (7,816 calls/s). Runs used temporary local SQLite, 500-call batches, and five repeated demo templates. At one million calls, measured phase time was 79.422 seconds auditing, 38.750 seconds in SQLite transactions, and 6.084 seconds loading policies. These batch tests exclude HTTP transport, audio transcription, external LLMs, and continuous 24-hour traffic. Full environment and results are in `SUBMISSION.md`.
 
 ## Repository layout
 
