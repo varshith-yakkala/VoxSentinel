@@ -3,7 +3,7 @@
 Candidate Name: Yakkala Sri Varshith<br>
 Institution & Roll Identifier: VIT-AP University | 23BCE7494<br>
 GitHub Repository Link: https://github.com/varshith-yakkala/VoxSentinel<br>
-Target Commit Hash: 486e56d9c9d35e62990653662a74dcd0f8c8ccf1
+Target Commit Hash: c71b1d9998a2c46c6e8082cd0026843c9cc9dad0
 
 ## 1. Problem Definition
 VoxSentinel audits timestamped voice-agent transcripts for policy and safety breaches, recording versioned outcomes, evidence, and human review. Audio transcription is upstream and is not implemented here.
