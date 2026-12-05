@@ -46,6 +46,7 @@ The four starter policies cover AI identity disclosure, guaranteed outcomes, urg
 python -m unittest discover -s tests -v
 python -m benchmarks.evaluate_heldout
 python -m benchmarks.evaluate_compositional
+python -m benchmarks.evaluate_realitytest_attribution
 python -m benchmarks.run
 python -m benchmarks.load_100k
 python -m benchmarks.load_100k --calls 1000000
@@ -56,6 +57,8 @@ The 24-test suite covers policy outcomes, evidence, policy version pinning, firs
 The 30-case varied and adversarial phrasing set yielded 30/30 expected rule outcomes. It is synthetic and hand-labeled, so it does not establish production precision or recall. Three 100,000-call runs each stored 100,000 calls in 14.293–16.505 seconds (6,059–6,997 calls/s). The 1,000,000-call run stored 1,000,000 calls and 800,000 findings in 127.937 seconds (7,816 calls/s). Runs used temporary local SQLite, 500-call batches, and five repeated demo templates. At one million calls, measured phase time was 79.422 seconds auditing, 38.750 seconds in SQLite transactions, and 6.084 seconds loading policies. These batch tests exclude HTTP transport, audio transcription, external LLMs, and continuous 24-hour traffic. Full environment and results are in `SUBMISSION.md`.
 
 `python -m benchmarks.evaluate_compositional` adds a generated, deterministic generalization check: 1,240 combinations of varied wording, outcomes, escalation actions, neutral controls, and speaker attribution. After two misses were found and the matching rules were extended, all 1,240 target-policy outcomes matched their generated labels. This is evidence of compositional robustness against unseen combinations, not an independent corpus result: the cases are generated from explicit rule semantics, and the set does not establish real-world generalization or production precision/recall.
+
+`python -m benchmarks.evaluate_realitytest_attribution` fetches the MIT-licensed RealityTest `queries_text_direct` test split at a pinned revision and filters English. Its 106 human-participant identity questions (102 unique) are run as caller-only turns; all 106 correctly leave required disclosure flagged. This is external wording and speaker-attribution evidence only: the dataset contains user queries, not agent replies, so this does not measure whether an agent's response discloses AI identity or cover the other three rules. Source: [UK AI Security Institute RealityTest](https://huggingface.co/datasets/ai-safety-institute/realitytest).
 
 ## Repository layout
 
