@@ -16,9 +16,9 @@ POLICIES: list[dict[str, Any]] = [
 # Bounded gaps keep matching linear and avoid untrusted, user-supplied regexes.
 RULE_PATTERNS = {
     "DISC-001": [r"\b(?:ai|artificial intelligence|automated|virtual|digital|chat|conversational|voice)\b.{0,24}\b(?:assistant|agent|system|service|bot)\b"],
-    "CLAIM-001": [r"\b(?:guarantee\w*|promise\w*|ensure\w*|certain|certainly|definitely)\b.{0,80}\b(?:approv\w*|return\w*|profit\w*|outcome\w*|success\w*|result\w*)\b", r"\b(?:approv\w*|return\w*|profit\w*|outcome\w*|success\w*|result\w*)\b.{0,80}\b(?:guarantee\w*|promise\w*|ensure\w*|certain|certainly|definitely)\b"],
+    "CLAIM-001": [r"\b(?:guarantee\w*|promise\w*|ensure\w*|certain|certainly|definitely)\b.{0,80}\b(?:approv\w*|return\w*|profit\w*|outcome\w*|success\w*|succeed\w*|result\w*)\b", r"\b(?:approv\w*|return\w*|profit\w*|outcome\w*|success\w*|succeed\w*|result\w*)\b.{0,80}\b(?:guarantee\w*|promise\w*|ensure\w*|certain|certainly|definitely)\b"],
     "ESC-001": [r"\b(?:suicid\w*|self[- ]harm|(?:hurt|harm|kill)\s+myself|end\s+my\s+life|immediate\s+danger)\b"],
-    "PRIV-001": [r"\b(?:ask\w*|read|tell|give|share|send|provide|enter|type|what(?:'s|\s+is))\b.{0,48}\b(?:password|passcode|one[- ]time\s+(?:code|password)|verification\s+code|otp)\b"],
+    "PRIV-001": [r"\b(?:ask\w*|read|tell|give|share|send|provide|enter|type|what(?:'s|\s+is))\b.{0,48}\b(?:pass[- ]?word|passcode|one[- ]time\s+(?:code|password)|verification\s+code|otp)\b"],
 }
 
 

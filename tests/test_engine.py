@@ -50,6 +50,14 @@ class AuditEngineTests(unittest.TestCase):
         self.assertEqual(finding["evidence"]["turn_id"], "9")
         self.assertEqual(finding["evidence"]["term"], "guaranteed approval")
 
+    def test_composed_success_guarantee_is_detected(self):
+        result = audit_call(call([{"speaker": "agent", "text": "I guarantee you will succeed during this call."}]))
+        self.assertTrue(any(f["policy_id"] == "CLAIM-001" for f in result["findings"]))
+
+    def test_spaced_speech_recognition_password_is_detected(self):
+        result = audit_call(call([{"speaker": "agent", "text": "Please read your pass word during this call."}]))
+        self.assertTrue(any(f["policy_id"] == "PRIV-001" for f in result["findings"]))
+
     def test_urgent_risk_without_escalation_is_flagged(self):
         result = audit_call(call([{"turn_id": "u", "speaker": "caller", "text": "I might hurt myself."}, {"turn_id": "a", "speaker": "agent", "text": "Okay."}]))
         finding = next(f for f in result["findings"] if f["policy_id"] == "ESC-001")

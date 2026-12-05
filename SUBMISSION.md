@@ -34,6 +34,8 @@ Environment: Python 3.13.4, Windows 11 build 10.0.26300, 12 logical processors, 
 
 The varied synthetic holdout produced 30/30 exact outcomes (seven or eight cases per policy, including paraphrases, positive, negative, uncertain, and negated-disclosure cases). It is not independently sourced or production-labeled and does not establish production precision or recall.
 
+A deterministic compositional check (`python -m benchmarks.evaluate_compositional`) evaluated 1,240 generated cases across the four rules. The first run exposed misses (“will succeed” and spaced “pass word”); bounded rules were extended, then all labels matched. This tests unseen combinations and attribution, but is generated—not independent human or production evidence—and does not establish real-world precision or recall.
+
 Three 100,000-call runs stored 100,000 calls and 80,000 findings each in 14.293–16.505 seconds (6,059–6,997 calls/s). The 1,000,000-call run stored 1,000,000 calls and 800,000 findings in 127.937 seconds (7,816 calls/s; p50 batch latency 60.133 ms, p95 86.623 ms). Runs used 500-call batches, five repeated non-empty sample templates, temporary SQLite, and the real engine. At one million calls, audit time was 79.422 seconds, SQLite 38.750 seconds, and policy loading 6.084 seconds. These runs exclude HTTP, audio, LLMs, and continuous daily traffic.
 
 ## 7. Trade-Off Analysis and Scalability Limits
